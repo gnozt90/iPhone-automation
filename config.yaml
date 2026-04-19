@@ -1,0 +1,103 @@
+# iPhone Daily Automation Configuration
+# ======================================
+# Edit this file to define your personal automations.
+#
+# Each automation becomes a .shortcut file you install on your iPhone,
+# then schedule via the Shortcuts app → Automation tab.
+#
+# Supported action types:
+#   open_app        - app: <name or bundle ID>
+#   delay           - seconds: <number>
+#   notification    - title: <text>  body: <text>  sound: true/false
+#   set_brightness  - level: <0–100>
+#   set_volume      - level: <0–100>
+#   wait_to_return  - (no params) pauses until user returns to Shortcuts
+#   play_sound      - (no params)
+#
+# Run `python generate_shortcuts.py --list-apps` for all supported app names.
+
+automations:
+
+  morning_routine:
+    name: "Morning Routine"
+    description: "Kick off your day"
+    icon_color: "yellow"
+    icon_glyph: "sun"
+    suggested_time: "07:00"
+    actions:
+      - type: notification
+        title: "Good Morning!"
+        body: "Starting your morning routine"
+        sound: true
+      - type: set_brightness
+        level: 80
+      - type: set_volume
+        level: 60
+      - type: open_app
+        app: weather
+      - type: wait_to_return
+      - type: open_app
+        app: calendar
+      - type: wait_to_return
+      - type: open_app
+        app: news
+
+  exercise_reminder:
+    name: "Exercise Reminder"
+    description: "Daily fitness prompt"
+    icon_color: "green"
+    icon_glyph: "fitness"
+    suggested_time: "06:30"
+    actions:
+      - type: notification
+        title: "Time to Exercise!"
+        body: "Keep up your streak - move your body today"
+        sound: true
+      - type: set_volume
+        level: 75
+      - type: open_app
+        app: fitness
+      - type: wait_to_return
+      - type: open_app
+        app: health
+
+  productivity_check:
+    name: "Productivity Check"
+    description: "Daily work review"
+    icon_color: "blue"
+    icon_glyph: "briefcase"
+    suggested_time: "09:00"
+    actions:
+      - type: notification
+        title: "Productivity Check"
+        body: "Review your tasks and schedule for the day"
+        sound: true
+      - type: open_app
+        app: calendar
+      - type: wait_to_return
+      - type: open_app
+        app: reminders
+      - type: wait_to_return
+      - type: open_app
+        app: mail
+
+  evening_wind_down:
+    name: "Evening Wind-Down"
+    description: "Prepare for a restful night"
+    icon_color: "purple"
+    icon_glyph: "moon"
+    suggested_time: "21:00"
+    actions:
+      - type: notification
+        title: "Evening Wind-Down"
+        body: "Time to relax and prepare for tomorrow"
+        sound: false
+      - type: set_brightness
+        level: 20
+      - type: set_volume
+        level: 25
+      - type: open_app
+        app: reminders
+      - type: wait_to_return
+      - type: open_app
+        app: notes
